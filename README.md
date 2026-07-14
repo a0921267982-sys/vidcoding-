@@ -1,7 +1,7 @@
-# AI Traffic Light · Claude Code / Codex 桌面信号灯
+# 🚦 AI Traffic Light · Claude Code / Codex 桌面信号灯
 
 <p align="center">
-  <strong>Sci-fi HUD desktop status light for Claude Code & Codex — 余光一扫,就知道 AI 在干嘛。</strong>
+  <strong>Sci-fi HUD desktop status light for Claude Code &amp; Codex — 余光一扫,就知道 AI 在干嘛。</strong>
 </p>
 
 <p align="center">
@@ -17,12 +17,12 @@
 
 赛博 HUD 面板:青色边角括号 + 会话来源表头(CLAUDE / CODEX)+ 三颗立体玻璃灯珠 + 中英双语状态。
 
-|         灯         | 状态              | 触发                        |
-| :-----------------: | :---------------- | :-------------------------- |
-| 🔴 等待确认 CONFIRM | AI 在等你授权     | Claude/Codex 弹出权限确认框 |
-|  🟡 运行中 RUNNING  | AI 正在干活       | 提交任务后、工具执行中      |
-|   🟢 已完成 DONE   | 刚刚干完(闪 6 秒) | 回合结束                    |
-|       (隐藏)       | 空闲              | 无活跃会话时窗口自动消失    |
+| 灯 | 状态 | 触发 |
+|:---:|:---|:---|
+| 🔴 等待确认 CONFIRM | AI 在等你授权 | Claude/Codex 弹出权限确认框 |
+| 🟡 运行中 RUNNING | AI 正在干活 | 提交任务后、工具执行中 |
+| 🟢 已完成 DONE | 刚刚干完(闪 6 秒) | 回合结束 |
+| (隐藏) | 空闲 | 无活跃会话时窗口自动消失 |
 
 **多窗口聚合为一盏灯**,优先级:红 > 绿(闪现)> 黄。任何一个窗口需要授权都会亮红;任何一个窗口结束都会闪绿。标签显示活跃会话数(如 `运行中 ·2`)。左键拖动,右键退出。
 
@@ -47,7 +47,6 @@ Codex hooks ────────┘    (读 stdin session_id)   widget 每 0
 **② Claude Code 接入**:运行 `setup_hooks.cmd`,按提示把生成的 hooks 合并进 `%USERPROFILE%\.claude\settings.json`,然后**重启所有 Claude 会话**(hooks 不热加载,改完必须重启)。
 
 **③ Codex 接入(可选)**:
-
 1. `%USERPROFILE%\.codex\config.toml` 加:`[features]` 下 `hooks = true`
 2. 把 `codex\hooks.json` 复制到 `%USERPROFILE%\.codex\hooks.json`(如用户目录不同,改里面 ps1 路径)
 3. **信任(必须)**:终端运行 codex(VS Code 插件用户:插件目录里 `...\bin\windows-x86_64\codex.exe`),输 `/hooks` → 全部 Trust → 退出。未信任的 hooks 会被**静默跳过**,这是最常见的"Codex 不亮灯"原因。hooks.json 内容一改就要重新信任。
@@ -55,13 +54,13 @@ Codex hooks ────────┘    (读 stdin session_id)   widget 每 0
 
 ## 关键事件映射(踩坑结晶)
 
-| 事件                        | → 状态 | 说明                                                                                                                                                 |
-| :-------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
-| UserPromptSubmit            | 黄      | 提交任务                                                                                                                                             |
-| **PermissionRequest** | 红      | **VS Code 里必须用它**——`Notification` 在 VS Code 扩展中永远不触发(官方缺口 anthropics/claude-code#59718),仅终端 CLI 有效(两个都配,全覆盖) |
-| PreToolUse                  | 黄      | 关键防误报:PermissionRequest 连自动批准的调用也触发,授权通过后 PreToolUse 立即把红盖回黄;真等授权时无此事件,红灯保持                                 |
-| PostToolUse                 | 黄      | 工具结束                                                                                                                                             |
-| Stop                        | 绿      | 回合结束                                                                                                                                             |
+| 事件 | → 状态 | 说明 |
+|:---|:---|:---|
+| UserPromptSubmit | 黄 | 提交任务 |
+| **PermissionRequest** | 红 | **VS Code 里必须用它**——`Notification` 在 VS Code 扩展中永远不触发(官方缺口 anthropics/claude-code#59718),仅终端 CLI 有效(两个都配,全覆盖) |
+| PreToolUse | 黄 | 关键防误报:PermissionRequest 连自动批准的调用也触发,授权通过后 PreToolUse 立即把红盖回黄;真等授权时无此事件,红灯保持 |
+| PostToolUse | 黄 | 工具结束 |
+| Stop | 绿 | 回合结束 |
 
 Codex 同样支持 UserPromptSubmit / PermissionRequest / PreToolUse / Stop。
 
@@ -79,14 +78,14 @@ Codex 同样支持 UserPromptSubmit / PermissionRequest / PreToolUse / Stop。
 
 ## Files
 
-| 文件                                 | 用途                                   |
-| :----------------------------------- | :------------------------------------- |
-| `traffic_light.py`                 | HUD 灯面板(tkinter + Pillow 渲染)      |
-| `start_traffic_light.cmd`          | 一键启动                               |
-| `setup_hooks.cmd`                  | 安装向导(装 ps1 + 生成本机 hooks 配置) |
-| `.claude/settings.json`            | Claude hooks 配置(参考/待合并)         |
-| `.claude/hooks/traffic-update.ps1` | 核心:hook → 会话槽位 JSON             |
-| `codex/hooks.json`                 | Codex hooks 配置样例                   |
+| 文件 | 用途 |
+|:---|:---|
+| `traffic_light.py` | HUD 灯面板(tkinter + Pillow 渲染) |
+| `start_traffic_light.cmd` | 一键启动 |
+| `setup_hooks.cmd` | 安装向导(装 ps1 + 生成本机 hooks 配置) |
+| `.claude/settings.json` | Claude hooks 配置(参考/待合并) |
+| `.claude/hooks/traffic-update.ps1` | 核心:hook → 会话槽位 JSON |
+| `codex/hooks.json` | Codex hooks 配置样例 |
 
 ## License
 
